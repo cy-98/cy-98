@@ -1,0 +1,9 @@
+{
+  "name": "moon-duty",
+  "private": true,
+  "description": "月亮值班室：把夜里走失的东西安放好，打烊时读今晚的记录。",
+  "scripts": {
+    "build": "node -e \"['index.html','styles.css','app.js','favicon.svg','favicon.ico'].forEach((f)=>require('fs').accessSync(f))\"",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
