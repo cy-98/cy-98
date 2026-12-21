@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#07090d" />
+    <title>残像协议</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view" aria-label="残像协议游戏画面"></canvas>
+
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="letterbox top" aria-hidden="true"></div>
+      <div class="letterbox bottom" aria-hidden="true"></div>
+
+      <header class="hud" id="hud" hidden>
+        <div>
+          <p class="kicker" id="hud-kicker">撤离任务</p>
+          <p class="objective" id="hud-objective">回收三枚残片</p>
+        </div>
+        <div class="hud-right">
+          <p id="hud-count">残片 0 / 3</p>
+          <p id="hud-temp">体温 稳定</p>
+        </div>
+      </header>
+
+      <p class="caption" id="caption" hidden></p>
+
+      <section class="screen" id="title-screen">
+        <p class="studio">NORTHLINE INTERACTIVE</p>
+        <h1>残像协议</h1>
+        <p class="tag">AFTERIMAGE PROTOCOL</p>
+        <p class="blurb">设施断电第 11 分钟。你是最后进入回收舱的人。</p>
+        <button type="button" class="cta" id="btn-start">进入任务</button>
+        <p class="controls-help">电脑：WASD 移动，鼠标或方向键转向。手机：左侧滑动移动，右侧滑动转向。</p>
+      </section>
+
+      <section class="screen" id="end-screen" hidden>
+        <p class="studio" id="end-kicker">任务记录</p>
+        <h1 id="end-title">灯亮了</h1>
+        <p class="blurb" id="end-body"></p>
+        <button type="button" class="cta" id="btn-again">再走一遍走廊</button>
+      </section>
+
+      <div class="touch" id="touch" hidden>
+        <div class="stick" id="stick-move" aria-hidden="true"><span></span></div>
+        <div class="stick look" id="stick-look" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>
