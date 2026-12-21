@@ -1,0 +1,9 @@
+{
+  "name": "afterimage",
+  "private": true,
+  "description": "残像协议：一款看起来像撤离任务、结局却另有安排的短篇网页游戏。",
+  "scripts": {
+    "build": "node -e \"['index.html','styles.css','game.js','favicon.svg'].forEach((f)=>require('fs').accessSync(f))\"",
+    "start": "python3 -m http.server 4174 --bind 127.0.0.1"
+  }
+}
