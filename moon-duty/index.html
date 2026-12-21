@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1220" />
+    <title>月亮值班室</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <main class="desk">
+      <header class="mast">
+        <p class="eyebrow">夜班 · 今晚由你值班</p>
+        <h1>月亮值班室</h1>
+        <p class="lede">走失的东西会自己找上门。把它们安放到合适的地方，再打烊。</p>
+      </header>
+
+      <section class="tray-block" aria-labelledby="tray-title">
+        <div class="section-head">
+          <h2 id="tray-title">门口托盘</h2>
+          <p class="hint" id="status-line">点一件东西，再点一个去处。也可以直接拖过去。</p>
+        </div>
+        <div class="tray" id="tray" role="list" aria-label="尚未安放的失物"></div>
+      </section>
+
+      <section class="shelves" aria-labelledby="shelves-title">
+        <h2 id="shelves-title" class="sr-only">安放之处</h2>
+        <div class="shelf-grid" id="shelf-grid"></div>
+      </section>
+
+      <footer class="actions">
+        <button type="button" class="btn ghost" id="btn-reset">重新摆一遍</button>
+        <button type="button" class="btn primary" id="btn-close">打烊</button>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog class="log" id="log" aria-labelledby="log-title">
+      <article>
+        <p class="eyebrow">值班记录</p>
+        <h2 id="log-title">今晚打烊了</h2>
+        <div class="log-body" id="log-body"></div>
+        <div class="log-actions">
+          <button type="button" class="btn ghost" id="btn-keep">再看看摆放</button>
+          <button type="button" class="btn primary" id="btn-again">再值一夜</button>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
